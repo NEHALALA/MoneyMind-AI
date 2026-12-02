@@ -199,6 +199,24 @@ Flutter Developer | AI Enthusiast
 
 ---
 
+---
+
+## 🏗️ System Architecture
+
+MoneyMind AI follows a Flutter + FastAPI architecture with Gemini AI integration.
+
+![MoneyMind AI System Architecture](architecture.png)
+
+### Architecture Components
+
+- **Flutter + Riverpod:** Mobile frontend and state management.
+- **FastAPI:** REST API backend, authentication, transactions and AI services.
+- **SQLite:** Backend database for registered-user data.
+- **Gemini AI:** AI-powered financial conversations and insights.
+- **SharedPreferences:** Local storage for guest transactions.
+
+**Data Flow:** Flutter communicates with FastAPI through REST APIs. The backend handles registered-user data and communicates with Gemini AI for AI-powered responses. Guest transactions remain stored locally on the device.
+
 ## 📱 App Screenshots
 
 Explore the MoneyMind AI mobile application.
