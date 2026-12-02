@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyMind AI - Admin Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #101411;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-card {
+            background: #1A201B;
+            padding: 40px;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid #303a32;
+        }
+
+        .brand {
+            color: #9BE564;
+            font-weight: bold;
+        }
+
+        .form-control {
+            background: #252D26;
+            border: 1px solid #3a443c;
+            color: white;
+            padding: 12px;
+        }
+
+        .form-control:focus {
+            background: #252D26;
+            color: white;
+            border-color: #9BE564;
+            box-shadow: none;
+        }
+
+        .btn-login {
+            background: #9BE564;
+            color: #101411;
+            font-weight: bold;
+            padding: 12px;
+            border: none;
+        }
+
+        .btn-login:hover {
+            background: #b1f282;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <h2 class="brand text-center">MoneyMind AI</h2>
+    <p class="text-center text-secondary mb-4">
+        Administrator Login
+    </p>
+
+    <form id="loginForm">
+
+        <div class="mb-3">
+            <label class="form-label">Admin Email</label>
+            <input type="email"
+                   id="email"
+                   class="form-control"
+                   placeholder="Enter admin email"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password"
+                   id="password"
+                   class="form-control"
+                   placeholder="Enter password"
+                   required>
+        </div>
+
+        <div id="errorMessage"
+             class="text-danger mb-3"></div>
+
+        <button type="submit"
+                class="btn btn-login w-100">
+            Login to Dashboard
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const errorMessage = document.getElementById("errorMessage");
+        const button = event.target.querySelector("button");
+
+        errorMessage.textContent = "";
+        button.disabled = true;
+        button.textContent = "Signing in...";
+
+        try {
+            const response = await fetch("/admin/login", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: document.getElementById("email").value,
+                    password: document.getElementById("password").value
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                errorMessage.textContent = data.detail || "Login failed.";
+                return;
+            }
+
+            window.location.href = "/admin/dashboard";
+
+        } catch (error) {
+            errorMessage.textContent = "Unable to connect to the server.";
+        } finally {
+            button.disabled = false;
+            button.textContent = "Login to Dashboard";
+        }
+    });
+</script>
+
+</body>
+</html>

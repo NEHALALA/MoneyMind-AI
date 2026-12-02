@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details - MoneyMind AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #101411;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .brand {
+            color: #9BE564;
+            font-weight: bold;
+        }
+
+        .card-custom {
+            background: #1A201B;
+            border: 1px solid #303a32;
+            border-radius: 15px;
+            padding: 22px;
+            height: 100%;
+        }
+
+        .muted {
+            color: #9AA69B;
+        }
+
+        .value {
+            color: #9BE564;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .table {
+            --bs-table-bg: transparent;
+            --bs-table-color: white;
+            --bs-table-border-color: #303a32;
+        }
+
+        .table thead th {
+            color: #9BE564;
+        }
+
+        .income {
+            color: #9BE564;
+        }
+
+        .expense {
+            color: #FF8A80;
+        }
+
+        .btn-back {
+            background: #252D26;
+            color: #9BE564;
+            border: 1px solid #3a443c;
+        }
+
+        .btn-back:hover {
+            background: #303a32;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="brand">MoneyMind AI</h2>
+            <p class="muted">Individual User Details</p>
+        </div>
+
+        <a href="/admin/dashboard" class="btn btn-back">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card-custom mb-4">
+        <h4>User Information</h4>
+
+        <p class="mt-3 mb-1 muted">Email Address</p>
+        <h5>{{ user.email }}</h5>
+
+        <p class="mt-3 mb-1 muted">User ID</p>
+        <small>{{ user.id }}</small>
+
+        <p class="mt-3 mb-1 muted">Registered On</p>
+        <p>{{ user.created_at.strftime("%d %B %Y") }}</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+            <div class="card-custom">
+                <p class="muted">Transactions</p>
+                <div class="value">{{ total_transactions }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card-custom">
+                <p class="muted">Total Income</p>
+                <div class="value">
+                    ₹{{ "%.2f"|format(total_income) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card-custom">
+                <p class="muted">Total Expenses</p>
+                <div class="value expense">
+                    ₹{{ "%.2f"|format(total_expenses) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card-custom">
+                <p class="muted">Net Balance</p>
+                <div class="value">
+                    ₹{{ "%.2f"|format(net_balance) }}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card-custom">
+
+        <h4 class="mb-4">Transaction History</h4>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for transaction in transactions %}
+                    <tr>
+                        <td>{{ transaction.title }}</td>
+                        <td>{{ transaction.category }}</td>
+
+                        <td>
+                            ₹{{ "%.2f"|format(transaction.amount) }}
+                        </td>
+
+                        <td>
+                            {% if transaction.is_income %}
+                                <span class="income">Income</span>
+                            {% else %}
+                                <span class="expense">Expense</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ transaction.date.strftime("%d %b %Y") }}
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center muted">
+                            No transactions found for this user.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
