@@ -194,4 +194,19 @@ Flutter Developer | AI Enthusiast
 
 ⭐ If you find this project interesting, consider giving it a star!
 
+
 **Built with Flutter, FastAPI, and AI.**
+
+---
+
+## 📱 App Screenshots
+
+Explore the MoneyMind AI mobile application.
+
+| Dashboard | Transactions |
+|:---:|:---:|
+| <img src="screenshots/screen-1.png" width="220"> | <img src="screenshots/screen-2.png" width="220"> |
+
+| AI Coach | Analytics |
+|:---:|:---:|
+| <img src="screenshots/screen-3.png" width="220"> | <img src="screenshots/screen-4.png" width="220"> |
